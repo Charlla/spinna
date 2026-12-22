@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next"
+import Script from "next/script"
 import { Geist_Mono } from "next/font/google"
 import "./globals.css"
 import JsonLd from "@/components/JsonLd"
@@ -87,6 +88,15 @@ export default function RootLayout({
         <JsonLd data={orgWebsiteJsonLd} />
         <TrackBeacon />
         {children}
+        {/* CHAI report button. The key is a public app id, not a secret. Hidden during play; the pause menu opens it. */}
+        <Script
+          src="https://chai.botandbotty.com/api/intake/widget.js"
+          data-app="spinna"
+          data-key="ik_85873a0dcfe7ec541f0b1979"
+          data-version={process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? ""}
+          data-hide="/game,/passplay,/online"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
