@@ -269,6 +269,14 @@ export default function GamePage() {
                 >
                   Sound: {soundOn ? 'ON' : 'OFF'}
                 </NeonButton>
+                <NeonButton
+                  variant="ghost"
+                  size="md"
+                  fullWidth
+                  onClick={() => (window as Window & { chaiReport?: { open: () => void } }).chaiReport?.open()}
+                >
+                  Report a problem
+                </NeonButton>
               </>
             }
             onQuit={() => { setMenuOpen(false); handleExit() }}
